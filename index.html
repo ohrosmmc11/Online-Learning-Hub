@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ohros | Get Your New Skill</title>
+  <meta name="description" content="Access premium AI & Tech syllabus-structured video courses, track your learning checkpoints, and build your resume.">
+  
+  <!-- FontAwesome for Premium Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- CSS Styling -->
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Navigation Bar -->
+    <header class="navbar">
+      <div class="navbar-content">
+        <div class="logo" id="nav-logo">
+          <img src="./logo.png" alt="OHROS Logo" class="logo-img">
+          <div class="logo-text-container">
+            <div class="logo-main">
+              <span style="font-weight: 800; font-size: 1.6rem; letter-spacing: -0.02em;">OHROS</span>
+            </div>
+            <div class="logo-sub">Get Your New Skill</div>
+          </div>
+        </div>
+        
+        <nav class="nav-links">
+          <span class="nav-link" data-route="catalog"><i class="fa-solid fa-square-rss"></i> Syllabus Catalog</span>
+          <span class="nav-link" data-route="about"><i class="fa-solid fa-circle-info"></i> About Ohros</span>
+          <span class="nav-link" data-route="contact"><i class="fa-solid fa-envelope"></i> Contact Us</span>
+          <span class="nav-link" data-route="dashboard" id="nav-dashboard-link" style="display:none;"><i class="fa-solid fa-terminal"></i> Student Console</span>
+          <span class="nav-link" data-route="admin" id="nav-admin-link" style="display:none;"><i class="fa-solid fa-sliders"></i> Admin Center</span>
+        </nav>
+        
+        <div class="nav-auth" id="nav-auth-section">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Root (Views render here) -->
+    <main id="app" class="main-content fade-in">
+      <div style="display: flex; justify-content: center; align-items: center; height: 300px;">
+        <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 3rem; color: var(--accent);"></i>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-content" style="flex-direction: column; gap: 1.5rem; text-align: center; font-size: 0.85rem;">
+        <div style="display: flex; justify-content: space-between; width: 100%; align-items: center; flex-wrap: wrap; gap: 1rem; border-bottom: 1px solid var(--border-glass); padding-bottom: 1.5rem;">
+          <div style="text-align: left;">
+            <strong style="color:var(--accent);">Ohros Multimedia Company (Ohros MMC)</strong>
+            <p style="margin-top:0.25rem; color:var(--text-secondary);">Karve Nagar, Pune, Maharashtra, India &bull; Pin: 411052</p>
+            <p style="color:var(--text-secondary);">Support: +91 9022404300 / +91 7350002073 | service@ohrosmmc.com</p>
+          </div>
+          <div class="footer-links">
+            <a href="#" class="footer-link">Privacy Protocol</a>
+            <a href="#" class="footer-link">Syllabus Terms</a>
+            <a href="#" class="footer-link">No-Refund Policy</a>
+          </div>
+        </div>
+        <div style="color: var(--text-muted); font-size: 0.8rem; display: flex; flex-direction: column; gap: 0.25rem;">
+          <p>&copy; 2026 Ohros Multimedia Company. Videos securely hosted on Google Drive.</p>
+          <p><i class="fa-solid fa-circle-info" style="color:var(--cyber-pink);"></i> <strong>No-Refund Policy Notice:</strong> All digital assets, certification programs, and media syllabus purchases are final upon delivery. No-refund policy applies strictly.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- WhatsApp Float Bubble - Visible only for students with purchased courses -->
+  <a href="https://wa.me/message/ACVCJ4COTHU4M1" target="_blank" class="whatsapp-float" id="whatsapp-float-bubble" title="Ask Questions / Clear Doubts">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- Login Modal Overlay -->
+  <div class="modal-overlay" id="login-modal-overlay">
+    <div class="modal-content login-modal-content">
+      <div class="close-modal" id="close-login-modal">&times;</div>
+      
+      <div class="login-header-section">
+        <h3>Ohros Account Access</h3>
+        <p>Decryption Checkpoint</p>
+      </div>
+      
+      <div class="login-error-msg" id="login-error-container">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <span id="login-error-text">Access Denied: Invalid credentials.</span>
+      </div>
+      
+      <form id="login-form" style="display:flex; flex-direction:column; gap:1.25rem;">
+        <div class="form-group">
+          <label style="font-size:0.75rem; font-weight:800; color:var(--text-secondary); text-transform:uppercase; letter-spacing:0.05em;">Decryption Key (Email)</label>
+          <input type="email" class="form-control tech-font" id="login-email" placeholder="name@domain.com" required>
+        </div>
+        
+        <div class="form-group">
+          <label style="font-size:0.75rem; font-weight:800; color:var(--text-secondary); text-transform:uppercase; letter-spacing:0.05em;">Access Code (Password)</label>
+          <input type="password" class="form-control tech-font" id="login-password" placeholder="••••••••" required>
+        </div>
+        
+        <button type="submit" class="btn btn-cyber" style="width:100%; margin-top:0.5rem;" id="login-submit-btn">
+          <i class="fa-solid fa-unlock-keyhole"></i> Authenticate & Enter
+        </button>
+      </form>
+      
+      <div class="credentials-hint-box">
+        <strong>Admin Account Access</strong>:<br>
+        Email: <code>ohrosmmc@gmail.com</code> | Password: <code>Admin123</code><br>
+        <span style="display:block; margin-top:0.5rem; border-top:1px solid rgba(255,255,255,0.05); padding-top:0.5rem;">
+          <strong>Student Account Access</strong>:<br>
+          Email: <code>student@ohros.com</code> | Password: <code>student</code>
+        </span>
+        <span style="font-size:0.65rem; color:var(--text-muted); margin-top:0.4rem; display:block;">(Any other email will auto-register as a new student for testing)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Simulated Razorpay Modal Overlay -->
+  <div class="modal-overlay" id="razorpay-sim-overlay">
+    <div class="modal-content razorpay-modal-sim">
+      <div class="close-modal" id="close-razorpay-sim">&times;</div>
+      
+      <div class="razorpay-sim-header">
+        <div class="razorpay-sim-logo-circ">⚡</div>
+        <div class="razorpay-sim-details">
+          <h4 id="razorpay-sim-merchant">Ohros Gateway</h4>
+          <p id="razorpay-sim-desc">Course Purchase</p>
+        </div>
+        <div class="razorpay-sim-amount">
+          <span class="cur">INR</span>
+          <div class="amt" id="razorpay-sim-amt-val">₹3,999</div>
+        </div>
+      </div>
+      
+      <div class="razorpay-sim-body">
+        <div class="razorpay-sim-section-title">Select Simulation Action</div>
+        
+        <div class="razorpay-sim-option" id="razorpay-sim-success-btn">
+          <div class="razorpay-sim-option-icon">
+            <i class="fa-solid fa-circle-check"></i>
+          </div>
+          <div class="razorpay-sim-option-text">
+            <div class="razorpay-sim-option-title">Simulate Success</div>
+            <div class="razorpay-sim-option-subtitle">Complete transaction successfully (Updates dashboard)</div>
+          </div>
+        </div>
+        
+        <div class="razorpay-sim-option" id="razorpay-sim-fail-btn">
+          <div class="razorpay-sim-option-icon" style="color: var(--error); background-color: rgba(255, 59, 48, 0.1);">
+            <i class="fa-solid fa-circle-xmark"></i>
+          </div>
+          <div class="razorpay-sim-option-text">
+            <div class="razorpay-sim-option-title">Simulate Failure</div>
+            <div class="razorpay-sim-option-subtitle">Cancel transaction and return error callback</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="razorpay-sim-footer">
+        <div class="razorpay-secured">
+          <i class="fa-solid fa-shield-halved"></i> Secured by Razorpay Mock Engine
+        </div>
+        <div style="font-size: 0.7rem; color: var(--text-muted);">v1.2.0</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Real Razorpay script load (optional integration fallback) -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
+  
+  <!-- JavaScript Application Entry Module -->
+  <script type="module" src="./app.js"></script>
+
+</body>
+</html>
